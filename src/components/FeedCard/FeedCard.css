@@ -1,0 +1,127 @@
+.feed-card {
+    display: block;
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: left;
+    position: relative;
+    transition: transform 0.15s, opacity 0.15s;
+}
+
+.feed-card:active {
+    transform: scale(0.97);
+    opacity: 0.88;
+}
+
+/* Image variant */
+.feed-card--image .feed-card-image {
+    width: 100%;
+    display: block;
+    border-radius: 12px;
+}
+
+.feed-card-caption-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 10px 10px;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.45) 100%);
+    border-radius: 0 0 12px 12px;
+    pointer-events: none;
+}
+
+.feed-card-caption-overlay span {
+    color: white;
+    font-size: 11px;
+    line-height: 1.35;
+    font-family: -apple-system, system-ui, sans-serif;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.feed-card-tags {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.feed-card-tag {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 100px;
+    padding: 2px 7px;
+    font-size: 9px;
+    font-weight: 500;
+    color: rgba(0, 0, 0, 0.7);
+    font-family: -apple-system, system-ui, sans-serif;
+    letter-spacing: 0.1px;
+}
+
+/* URL variant */
+.feed-card--url {
+    background: white;
+    border-radius: 12px;
+}
+
+.feed-card-url-thumb {
+    width: 100%;
+    height: 102px;
+    display: block;
+    object-fit: cover;
+}
+
+.feed-card-url-body {
+    padding: 6px 8px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.feed-card-url-domain {
+    font-size: 8px;
+    color: rgba(0, 0, 0, 0.55);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    font-family: -apple-system, system-ui, sans-serif;
+    text-transform: uppercase;
+}
+
+.feed-card-url-title {
+    font-size: 10px;
+    color: #000;
+    font-weight: 500;
+    line-height: 1.4;
+    font-family: -apple-system, system-ui, sans-serif;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Pinterest embed variant */
+.feed-card--pinterest {
+    background: none;
+    border-radius: 16px;
+    overflow: hidden;
+    padding: 0;
+}
+
+.feed-card-pinterest-iframe {
+    width: 100%;
+    height: 300px;
+    border: none;
+    display: block;
+    border-radius: 16px;
+    pointer-events: none;
+}

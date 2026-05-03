@@ -1,0 +1,237 @@
+.home-screen {
+    position: absolute;
+    inset: 0;
+    background: #efefef;
+    font-family: -apple-system, system-ui, sans-serif;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Search row */
+.home-search-row {
+    display: flex;
+    gap: 6px;
+    padding: 0 8px 10px;
+    flex-shrink: 0;
+}
+
+.home-search-pill {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 100px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+.home-search-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.8);
+    font-family: -apple-system, system-ui, sans-serif;
+    min-width: 0;
+}
+
+.home-search-input::placeholder {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+/* Hide the browser's native clear button */
+.home-search-input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.home-search-clear {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.home-icon-btn {
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(0, 0, 0, 0.8);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+}
+
+.home-icon-btn--active {
+    background: #222;
+    color: white;
+}
+
+/* Reset order row */
+.home-reset-row {
+    display: flex;
+    justify-content: center;
+    padding: 0 8px 10px;
+    flex-shrink: 0;
+}
+
+.home-reset-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    color: rgba(0, 0, 0, 0.75);
+    font-family: -apple-system, system-ui, sans-serif;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    transition: opacity 0.15s;
+}
+
+.home-reset-pill:active {
+    opacity: 0.65;
+}
+
+/* Masonry feed */
+.home-feed {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+    -webkit-overflow-scrolling: touch;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.home-masonry {
+    display: flex;
+    gap: 8px;
+    padding: 0 8px 110px;
+}
+
+.home-masonry-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.home-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+    padding: 0 24px;
+    text-align: center;
+}
+
+.home-empty p {
+    font-size: 15px;
+    color: rgba(0, 0, 0, 0.45);
+    line-height: 1.5;
+}
+
+.home-feed-fade {
+    position: sticky;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 110px;
+    background: linear-gradient(to bottom,
+            rgba(239, 239, 239, 0) 0%,
+            rgba(239, 239, 239, 0.65) 60%,
+            rgba(239, 239, 239, 0.92) 100%);
+    pointer-events: none;
+    margin-top: -110px;
+}
+
+/* Recently added toast */
+.home-recent-toast {
+    position: absolute;
+    bottom: 84px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(30, 30, 35, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 100px;
+    padding: 9px 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 30;
+    white-space: nowrap;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.14);
+    transition: opacity 0.2s;
+}
+
+.home-recent-toast:hover {
+    opacity: 0.85;
+}
+
+.home-recent-toast span {
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: -apple-system, system-ui, sans-serif;
+}
+
+/* Shuffle badge */
+.home-shuffle-badge {
+    position: absolute;
+    top: 60px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 100px;
+    padding: 5px 10px 5px 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 30;
+    pointer-events: none;
+}
+
+.home-shuffle-badge span {
+    font-size: 11px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
+    font-family: -apple-system, system-ui, sans-serif;
+}
+
+.home-shuffle-badge button {
+    pointer-events: all;
+    background: rgba(255, 255, 255, 0.18);
+    border: none;
+    border-radius: 100px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    font-family: -apple-system, system-ui, sans-serif;
+}

@@ -1,0 +1,15 @@
+.status-bar {
+    position: relative;
+    z-index: 10;
+    flex-shrink: 0;
+    width: 100%;
+}
+
+.status-bar-img {
+    width: 100%;
+    display: block;
+}
+
+.status-bar-img--dark {
+    filter: invert(1);
+}

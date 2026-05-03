@@ -1,0 +1,122 @@
+.add-url-screen {
+    position: absolute;
+    inset: 0;
+    background: #efefef;
+    font-family: -apple-system, system-ui, sans-serif;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.add-url-back-row {
+    padding: 8px 16px 4px;
+    flex-shrink: 0;
+}
+
+.add-url-back-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 100px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transition: opacity 0.15s;
+}
+
+.add-url-back-btn:active {
+    opacity: 0.6;
+}
+
+/* Spacer pushes bottom section down */
+.add-url-spacer {
+    flex: 1;
+}
+
+/* Bottom section: paste + url field */
+.add-url-bottom {
+    padding: 12px 16px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+/* Paste button */
+.add-url-paste-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 100px;
+    padding: 10px 18px;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    color: #1a1a1a;
+    font-family: -apple-system, system-ui, sans-serif;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    align-self: flex-start;
+    transition: opacity 0.15s;
+}
+
+.add-url-paste-btn:active {
+    opacity: 0.7;
+}
+
+/* Error */
+.add-url-error {
+    font-size: 13px;
+    color: #e03030;
+    margin: 0;
+    padding: 0 2px;
+}
+
+/* URL input field */
+.add-url-field-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.add-url-field-icon {
+    flex-shrink: 0;
+}
+
+.add-url-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 15px;
+    color: #1a1a1a;
+    font-family: -apple-system, system-ui, sans-serif;
+    min-width: 0;
+}
+
+.add-url-input::placeholder {
+    color: rgba(0, 0, 0, 0.35);
+}
+
+.add-url-clear {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
