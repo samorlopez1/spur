@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import StatusBar from '../../components/StatusBar/StatusBar';
 import TagEditor from '../../components/TagEditor/TagEditor';
 import { useLibrary } from '../../context/LibraryContext';
 import type { ScreenProps } from '../../types';
@@ -17,12 +16,27 @@ export default function ImageDetailScreen({ imageId, navigate }: ImageDetailScre
     const [caption, setCaption] = useState(item?.caption ?? '');
     const [description, setDescription] = useState(item?.description ?? '');
     const [editingCaption, setEditingCaption] = useState(false);
+    const [editingDescription, setEditingDescription] = useState(false);
     const [confirmDelete, setConfirmDelete] = useState(false);
+
+    const extractMentions = (text: string): string[] => {
+        const matches = text.match(/@(\w+)/g) || [];
+        return [...new Set(matches.map(m => m.slice(1).toLowerCase()))];
+    };
+
+    const renderDescriptionDisplay = (text: string) => {
+        const parts = text.split(/(@\w+)/g);
+        return parts.map((part, i) =>
+            /^@\w+$/.test(part)
+                ? <span key={i} className="description-mention">{part.slice(1)}</span>
+                : part
+        );
+    };
 
     if (!item) {
         return (
             <div className="detail-screen detail-screen--not-found">
-                <StatusBar />
+                <div className="status-bar-spacer" />
                 <div className="detail-not-found">
                     <p>Item not found</p>
                     <button onClick={() => navigate({ screen: 'home' })}>Go back</button>
@@ -37,7 +51,14 @@ export default function ImageDetailScreen({ imageId, navigate }: ImageDetailScre
     };
 
     const handleDescriptionBlur = () => {
-        updateItem(item.id, { description });
+        setEditingDescription(false);
+        const mentions = extractMentions(description);
+        const currentTags = item.tags;
+        const newTags = mentions.filter(m => !currentTags.includes(m));
+        updateItem(item.id, {
+            description,
+            tags: newTags.length > 0 ? [...currentTags, ...newTags] : currentTags,
+        });
     };
 
     const handleTagsChange = (tags: string[]) => {
@@ -55,7 +76,7 @@ export default function ImageDetailScreen({ imageId, navigate }: ImageDetailScre
 
     return (
         <div className="detail-screen">
-            <StatusBar />
+            <div className="status-bar-spacer" />
 
             {/* Back button */}
             <div className="detail-back-row">
@@ -76,45 +97,10 @@ export default function ImageDetailScreen({ imageId, navigate }: ImageDetailScre
                 <div className="detail-image-wrap">
                     <img src={item.src} alt={item.caption || ''} className="detail-image" />
                     {/* Caption overlay — tappable to edit */}
-                    <button
-                        className="detail-caption-overlay"
-                        onClick={() => setEditingCaption(true)}
-                        aria-label="Edit caption"
-                    >
-                        {editingCaption ? (
-                            <input
-                                className="detail-caption-input"
-                                value={caption}
-                                onChange={e => setCaption(e.target.value)}
-                                onBlur={handleCaptionBlur}
-                                onKeyDown={e => e.key === 'Enter' && handleCaptionBlur()}
-                                placeholder="Add a caption…"
-                                autoFocus
-                                onClick={e => e.stopPropagation()}
-                            />
-                        ) : (
-                            <span className="detail-caption-text">
-                                {item.caption || (
-                                    <span className="detail-caption-placeholder">Tap to add caption…</span>
-                                )}
-                            </span>
-                        )}
-                    </button>
                 </div>
 
                 {/* Info card */}
                 <div className="detail-card">
-                    {/* Color palette */}
-                    <div className="detail-colors">
-                        {item.colors.map(color => (
-                            <span
-                                key={color}
-                                className="detail-color-dot"
-                                style={{ background: color }}
-                                title={color}
-                            />
-                        ))}
-                    </div>
 
                     {/* Tags */}
                     <div className="detail-section">
@@ -141,14 +127,27 @@ export default function ImageDetailScreen({ imageId, navigate }: ImageDetailScre
 
                     {/* Description */}
                     <div className="detail-section">
-                        <textarea
-                            className="detail-description"
-                            value={description}
-                            onChange={e => setDescription(e.target.value)}
-                            onBlur={handleDescriptionBlur}
-                            placeholder="Add a description. @ to tag."
-                            rows={3}
-                        />
+                        {editingDescription ? (
+                            <textarea
+                                className="detail-description"
+                                value={description}
+                                onChange={e => setDescription(e.target.value)}
+                                onBlur={handleDescriptionBlur}
+                                onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); e.currentTarget.blur(); } }}
+                                placeholder="Add a description. @ to tag."
+                                rows={3}
+                                autoFocus
+                            />
+                        ) : (
+                            <div
+                                className="detail-description-display"
+                                onClick={() => setEditingDescription(true)}
+                            >
+                                {description ? renderDescriptionDisplay(description) : (
+                                    <span className="detail-description-placeholder">Add a description. @ to tag.</span>
+                                )}
+                            </div>
+                        )}
                     </div>
 
                     {/* Actions */}

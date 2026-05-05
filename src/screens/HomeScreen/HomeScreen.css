@@ -12,7 +12,7 @@
 .home-search-row {
     display: flex;
     gap: 6px;
-    padding: 0 8px 10px;
+    padding: 16px 8px;
     flex-shrink: 0;
 }
 

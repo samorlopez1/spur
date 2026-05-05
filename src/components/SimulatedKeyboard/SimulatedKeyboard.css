@@ -1,0 +1,167 @@
+/* ─── Keyboard container ─────────────────────────────── */
+.simulated-keyboard {
+    width: 100%;
+    height: 0;
+    overflow: hidden;
+    flex-shrink: 0;
+    transition: height 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    user-select: none;
+}
+
+.simulated-keyboard--open {
+    height: 330px;
+}
+
+.simulated-keyboard__img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: top;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+/* ─── Suggestions bar ────────────────────────────────── */
+.kb-suggestions {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    border-bottom: 0.5px solid rgba(0, 0, 0, 0.18);
+    background: #d1d3d8;
+}
+
+.kb-suggestion {
+    flex: 1;
+    height: 100%;
+    background: none;
+    border: none;
+    font-size: 16px;
+    font-family: -apple-system, system-ui, sans-serif;
+    color: #1c1c1e;
+    cursor: default;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: -0.01em;
+}
+
+.kb-suggestion-divider {
+    width: 0.5px;
+    height: 22px;
+    background: rgba(0, 0, 0, 0.22);
+    flex-shrink: 0;
+}
+
+/* ─── Key body ───────────────────────────────────────── */
+.kb-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6px 3px 4px;
+    gap: 11px;
+}
+
+.kb-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+.kb-row--indented {
+    padding: 0 21px;
+}
+
+/* ─── Key base ───────────────────────────────────────── */
+.kb-key {
+    height: 42px;
+    border: none;
+    border-radius: 5px;
+    cursor: default;
+    pointer-events: none;
+    font-family: -apple-system, system-ui, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 0 1px rgba(0, 0, 0, 0.32);
+}
+
+.kb-key--letter {
+    flex: 1;
+    background: #ffffff;
+    font-size: 17px;
+    font-weight: 400;
+    color: #1c1c1e;
+    letter-spacing: 0;
+    text-transform: lowercase;
+    min-width: 0;
+}
+
+.kb-key--action {
+    flex: 0 0 42px;
+    background: #adb5bd;
+    color: #1c1c1e;
+}
+
+.kb-key--shift {
+    color: #1c1c1e;
+}
+
+.kb-key--delete {
+    color: #1c1c1e;
+}
+
+/* ─── Bottom action row ──────────────────────────────── */
+.kb-row--actions {
+    gap: 6px;
+}
+
+.kb-key--abc {
+    flex: 0 0 84px;
+    background: #adb5bd;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1c1c1e;
+    letter-spacing: -0.2px;
+}
+
+.kb-key--space {
+    flex: 1;
+    background: #ffffff;
+    font-size: 16px;
+    color: #1c1c1e;
+    font-weight: 400;
+}
+
+.kb-key--return {
+    flex: 0 0 84px;
+    background: #007aff;
+    font-size: 16px;
+    font-weight: 400;
+    color: #ffffff;
+}
+
+/* ─── Safe area / bottom icons ───────────────────────── */
+.kb-safe-area {
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px 4px;
+}
+
+.kb-icon-btn {
+    background: none;
+    border: none;
+    padding: 2px;
+    cursor: default;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.75;
+}

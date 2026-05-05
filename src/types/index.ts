@@ -9,8 +9,11 @@ export interface ImageItem {
     caption: string;
     description: string;
     tags: string[];
+    metaTags?: string[];
     colors: string[];
     addedAt: number;
+    reviewed?: boolean;
+    loading?: boolean;
 }
 
 export type NavState =

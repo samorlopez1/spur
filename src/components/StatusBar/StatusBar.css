@@ -1,15 +1,16 @@
-.status-bar {
-    position: relative;
-    z-index: 10;
+.status-bar-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    pointer-events: none;
+    display: block;
+    -webkit-user-drag: none;
+}
+
+.status-bar-spacer {
+    height: 54px;
     flex-shrink: 0;
     width: 100%;
-}
-
-.status-bar-img {
-    width: 100%;
-    display: block;
-}
-
-.status-bar-img--dark {
-    filter: invert(1);
 }

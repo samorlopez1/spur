@@ -8,6 +8,7 @@ interface State {
     items: ImageItem[];
     originalItems: ImageItem[];
     isShuffled: boolean;
+    sessionAddedCount: number;
 }
 
 type Action =
@@ -42,7 +43,7 @@ function reducer(state: State, action: Action): State {
 
         case 'ADD_ITEM': {
             const next = [action.item, ...state.originalItems];
-            return { items: next, originalItems: next, isShuffled: false };
+            return { items: next, originalItems: next, isShuffled: false, sessionAddedCount: state.sessionAddedCount + 1 };
         }
 
         case 'REMOVE_ITEM':
@@ -65,10 +66,12 @@ interface LibraryContextValue {
     shuffle: () => void;
     resetOrder: () => void;
     updateItem: (id: string, patch: Partial<ImageItem>) => void;
-    addItem: (item: Omit<ImageItem, 'id' | 'addedAt'>) => void;
+    addItem: (item: Omit<ImageItem, 'id' | 'addedAt'>) => string;
     removeItem: (id: string) => void;
     getItem: (id: string) => ImageItem | undefined;
     recentCount: number;
+    unreviewedRecent: ImageItem[];
+    sessionAddedCount: number;
 }
 
 const LibraryContext = createContext<LibraryContextValue | null>(null);
@@ -78,11 +81,14 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
         items: INITIAL_IMAGES,
         originalItems: INITIAL_IMAGES,
         isShuffled: false,
+        sessionAddedCount: 0,
     });
 
-    const recentCount = state.items.filter(
-        i => Date.now() - i.addedAt < 86_400_000,
-    ).length;
+    const unreviewedRecent = state.items.filter(
+        i => Date.now() - i.addedAt < 86_400_000 && !i.reviewed,
+    );
+
+    const recentCount = unreviewedRecent.length;
 
     const value: LibraryContextValue = {
         items: state.items,
@@ -90,14 +96,16 @@ export function LibraryProvider({ children }: { children: ReactNode }) {
         shuffle: () => dispatch({ type: 'SHUFFLE' }),
         resetOrder: () => dispatch({ type: 'RESET_ORDER' }),
         updateItem: (id, patch) => dispatch({ type: 'UPDATE_ITEM', id, patch }),
-        addItem: partial =>
-            dispatch({
-                type: 'ADD_ITEM',
-                item: { ...partial, id: crypto.randomUUID(), addedAt: Date.now() },
-            }),
+        addItem: partial => {
+            const id = crypto.randomUUID();
+            dispatch({ type: 'ADD_ITEM', item: { ...partial, id, addedAt: Date.now() } });
+            return id;
+        },
         removeItem: id => dispatch({ type: 'REMOVE_ITEM', id }),
         getItem: id => state.items.find(i => i.id === id) ?? state.originalItems.find(i => i.id === id),
         recentCount,
+        unreviewedRecent,
+        sessionAddedCount: state.sessionAddedCount,
     };
 
     return <LibraryContext.Provider value={value}>{children}</LibraryContext.Provider>;

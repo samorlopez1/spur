@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import StatusBar from '../../components/StatusBar/StatusBar';
 import { useLibrary } from '../../context/LibraryContext';
 import { ALL_PICKER_IMAGES } from '../../data/initialImages';
 import type { ScreenProps } from '../../types';
@@ -51,7 +50,7 @@ export default function PhotoPickerScreen({ navigate }: ScreenProps) {
 
     return (
         <div className="picker-screen">
-            <StatusBar />
+            <div className="status-bar-spacer" />
 
             {/* Back row */}
             <div className="picker-top-row">

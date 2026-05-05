@@ -79,6 +79,14 @@
     padding: 0 2px;
 }
 
+/* Loading */
+.add-url-loading {
+    font-size: 13px;
+    color: #666;
+    margin: 0;
+    padding: 0 2px;
+}
+
 /* URL input field */
 .add-url-field-wrap {
     display: flex;

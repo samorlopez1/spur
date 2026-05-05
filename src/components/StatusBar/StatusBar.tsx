@@ -1,18 +1,13 @@
 import statusBarImg from '../../assets/status_bar.png';
 import './StatusBar.css';
 
-interface StatusBarProps {
-    dark?: boolean;
-}
-
-export default function StatusBar({ dark = false }: StatusBarProps) {
+export default function StatusBar() {
     return (
-        <div className="status-bar">
-            <img
-                src={statusBarImg}
-                alt="status bar"
-                className={`status-bar-img${dark ? ' status-bar-img--dark' : ''}`}
-            />
-        </div>
+        <img
+            src={statusBarImg}
+            alt=""
+            className="status-bar-overlay"
+            draggable={false}
+        />
     );
 }

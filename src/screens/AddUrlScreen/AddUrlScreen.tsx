@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import StatusBar from '../../components/StatusBar/StatusBar';
 import { useLibrary } from '../../context/LibraryContext';
 import type { ScreenProps } from '../../types';
 import './AddUrlScreen.css';
@@ -15,8 +14,23 @@ function extractPinId(url: string): string | null {
     return match ? match[1] : null;
 }
 
+interface MicrolinkData {
+    title?: string;
+    description?: string;
+    image?: { url?: string };
+    url?: string;
+}
+
+async function fetchOpenGraph(pageUrl: string): Promise<MicrolinkData> {
+    const endpoint = `https://api.microlink.io/?url=${encodeURIComponent(pageUrl)}`;
+    const res = await fetch(endpoint);
+    if (!res.ok) throw new Error('OG fetch failed');
+    const json = await res.json();
+    return (json?.data ?? {}) as MicrolinkData;
+}
+
 export default function AddUrlScreen({ navigate }: ScreenProps) {
-    const { addItem } = useLibrary();
+    const { addItem, updateItem } = useLibrary();
     const [url, setUrl] = useState('');
     const [error, setError] = useState('');
 
@@ -43,11 +57,12 @@ export default function AddUrlScreen({ navigate }: ScreenProps) {
 
         let domain = '';
         try {
-            domain = new URL(normalized).hostname.replace(/^www\./, '').toUpperCase();
+            domain = new URL(normalized).hostname.replace(/^www\./, '');
         } catch { /* ignore */ }
 
         if (IMAGE_EXT.test(normalized)) {
             // Direct image URL
+            const isPinImg = /pinimg\.com/i.test(normalized);
             addItem({
                 src: normalized,
                 type: 'image',
@@ -55,10 +70,12 @@ export default function AddUrlScreen({ navigate }: ScreenProps) {
                 caption: '',
                 description: '',
                 tags: [],
+                ...(isPinImg ? { metaTags: ['pinterest'] } : {}),
                 colors: ['#888', '#aaa', '#ccc', '#eee'],
             });
+            navigate({ screen: 'home' });
         } else if (isPinterestUrl(normalized)) {
-            // Pinterest pin
+            // Pinterest pin — unchanged behaviour
             const pinId = extractPinId(normalized);
             addItem({
                 src: normalized,
@@ -70,11 +87,14 @@ export default function AddUrlScreen({ navigate }: ScreenProps) {
                 caption: 'Pinterest',
                 description: '',
                 tags: [],
+                metaTags: ['pinterest'],
                 colors: ['#e60023', '#ad081b', '#ff6d76', '#ffd0d3'],
             });
+            navigate({ screen: 'home' });
         } else {
-            addItem({
-                src: normalized,
+            // Website URL — add immediately with loading state, fetch OG in background
+            const id = addItem({
+                src: '',
                 type: 'url',
                 url: normalized,
                 siteTitle: domain,
@@ -82,11 +102,23 @@ export default function AddUrlScreen({ navigate }: ScreenProps) {
                 caption: domain,
                 description: '',
                 tags: [],
+                metaTags: ['website', 'resource'],
                 colors: ['#666', '#999', '#ccc', '#eee'],
+                loading: true,
+            });
+            navigate({ screen: 'home' });
+            fetchOpenGraph(normalized).then(og => {
+                updateItem(id, {
+                    src: og.image?.url ?? '',
+                    siteTitle: og.title ?? domain,
+                    caption: og.title ?? domain,
+                    description: og.description ?? '',
+                    loading: false,
+                });
+            }).catch(() => {
+                updateItem(id, { loading: false });
             });
         }
-
-        navigate({ screen: 'home' });
     };
 
     const handlePasteClipboard = async () => {
@@ -100,7 +132,7 @@ export default function AddUrlScreen({ navigate }: ScreenProps) {
 
     return (
         <div className="add-url-screen">
-            <StatusBar />
+            <div className="status-bar-spacer" />
 
             <div className="add-url-back-row">
                 <button
@@ -136,7 +168,7 @@ export default function AddUrlScreen({ navigate }: ScreenProps) {
                         placeholder="Enter URL"
                         value={url}
                         onChange={e => { setUrl(e.target.value); setError(''); }}
-                        onKeyDown={e => e.key === 'Enter' && handleSubmit()}
+                        onKeyDown={e => { if (e.key === 'Enter') handleSubmit(); }}
                         autoFocus
                     />
                     {url && (

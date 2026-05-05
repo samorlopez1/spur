@@ -31,10 +31,26 @@ export default function FeedCard({ item, onClick }: FeedCardProps) {
         );
     }
 
+    if (item.type === 'url' && item.loading) {
+        return (
+            <button className="feed-card feed-card--url feed-card--loading" onClick={onClick}>
+                <div className="feed-card-skeleton feed-card-skeleton--thumb" />
+                <div className="feed-card-url-body">
+                    <div className="feed-card-skeleton feed-card-skeleton--domain" />
+                    <div className="feed-card-skeleton feed-card-skeleton--title" />
+                </div>
+            </button>
+        );
+    }
+
     if (item.type === 'url') {
         return (
             <button className="feed-card feed-card--url" onClick={onClick}>
-                <img src={item.src} alt="" className="feed-card-url-thumb" />
+                {item.src ? (
+                    <img src={item.src} alt="" className="feed-card-url-thumb" />
+                ) : (
+                    <div className="feed-card-url-thumb feed-card-url-thumb--placeholder" />
+                )}
                 <div className="feed-card-url-body">
                     {item.siteDomain && (
                         <span className="feed-card-url-domain">{item.siteDomain}</span>

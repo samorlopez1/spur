@@ -1,0 +1,372 @@
+/* ─── Full-screen overlay ─────────────────────────────── */
+.review-flow {
+    position: absolute;
+    inset: 0;
+    background: #f7f7f7;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: -apple-system, system-ui, sans-serif;
+}
+
+/* ─── Header ──────────────────────────────────────────── */
+.review-flow-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 20px 12px;
+    flex-shrink: 0;
+}
+
+.review-flow-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+    padding: 4px;
+    transition: opacity 0.15s;
+}
+
+.review-flow-close:active {
+    opacity: 0.5;
+}
+
+.review-flow-progress {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.4);
+    letter-spacing: 0.02em;
+}
+
+.review-flow-skip {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    background: none;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: #007aff;
+    cursor: pointer;
+    padding: 4px 0;
+}
+
+/* ─── Animated card ───────────────────────────────────── */
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.review-flow-card {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.review-flow-card--forward {
+    animation: slideInRight 0.26s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.review-flow-card--backward {
+    animation: slideInLeft 0.26s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.review-flow-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 28px 14px 14px;
+    background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.52));
+    color: white;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+/* ─── White card — matches detail-card ───────────────── */
+.review-flow-detail-card {
+    background: white;
+    margin: 8px 0 0;
+    border-radius: 24px 24px 0 0;
+    padding: 20px 20px 24px;
+    flex-shrink: 0;
+}
+
+/* ─── Color dots — matches detail-colors ─────────────── */
+.review-flow-colors {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.review-flow-color-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+/* ─── Sections — matches detail-section ──────────────── */
+.review-flow-section {
+    margin-bottom: 16px;
+}
+
+.review-flow-section:last-child {
+    margin-bottom: 0;
+}
+
+/* ─── Description textarea — matches detail-description  */
+.review-flow-textarea {
+    width: 100%;
+    resize: none;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.75);
+    font-family: -apple-system, system-ui, sans-serif;
+    line-height: 1.55;
+    background: transparent;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.review-flow-textarea::placeholder {
+    color: rgba(0, 0, 0, 0.3);
+}
+
+/* ─── Dot indicators ──────────────────────────────────── */
+.review-flow-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 0 8px;
+    background: white;
+    flex-shrink: 0;
+}
+
+.review-flow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.15);
+    transition: background 0.2s, transform 0.2s;
+}
+
+.review-flow-dot--active {
+    background: #007aff;
+    transform: scale(1.2);
+}
+
+.review-flow-dot--done {
+    background: rgba(0, 122, 255, 0.35);
+}
+
+/* ─── Header ──────────────────────────────────────────── */
+.review-flow-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px 8px;
+    flex-shrink: 0;
+}
+
+.review-flow-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.07);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.review-flow-close:hover {
+    background: rgba(0, 0, 0, 0.12);
+}
+
+.review-flow-progress {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.5);
+    letter-spacing: 0.02em;
+}
+
+.review-flow-skip {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    background: none;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: #007aff;
+    cursor: pointer;
+    padding: 4px 0;
+}
+
+/* ─── Animated card ───────────────────────────────────── */
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.review-flow-card {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.review-flow-card--forward {
+    animation: slideInRight 0.26s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.review-flow-card--backward {
+    animation: slideInLeft 0.26s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* ─── Image ───────────────────────────────────────────── */
+.review-flow-image-wrap {
+    margin: 0 12px;
+    position: relative;
+    align-self: center;
+    padding: 12px 12px;
+    flex-shrink: 0;
+    max-height: 280px;
+}
+
+.review-flow-image {
+    width: auto;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    max-height: 280px;
+}
+
+.review-flow-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 28px 12px 12px;
+    background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.5));
+    color: white;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+/* ─── Edit area ───────────────────────────────────────── */
+.review-flow-edit {
+    background: white;
+    margin: 8px 12px 12px;
+    border-radius: 18px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.review-flow-textarea {
+    width: 100%;
+    resize: none;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.75);
+    font-family: -apple-system, system-ui, sans-serif;
+    line-height: 1.55;
+    background: transparent;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.review-flow-textarea::placeholder {
+    color: rgba(0, 0, 0, 0.28);
+    font-style: italic;
+}
+
+/* ─── Dot indicators ──────────────────────────────────── */
+.review-flow-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 0 12px;
+    flex-shrink: 0;
+}
+
+.review-flow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.15);
+    transition: background 0.2s, transform 0.2s;
+}
+
+.review-flow-dot--active {
+    background: #007aff;
+    transform: scale(1.2);
+}
+
+.review-flow-dot--done {
+    background: rgba(0, 122, 255, 0.35);
+}

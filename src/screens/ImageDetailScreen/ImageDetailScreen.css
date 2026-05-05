@@ -65,6 +65,8 @@
     -webkit-overflow-scrolling: touch;
     -ms-overflow-style: none;
     scrollbar-width: none;
+    display: flex;
+    flex-direction: column;
 }
 
 /* Hero image */
@@ -72,6 +74,7 @@
     margin: 0 12px;
     overflow: hidden;
     position: relative;
+    flex-shrink: 0;
 }
 
 .detail-image {
@@ -130,6 +133,9 @@
     margin: 8px 0 0;
     border-radius: 24px 24px 0 0;
     padding: 20px 20px 40px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 .detail-colors {
@@ -189,11 +195,39 @@
     color: rgba(0, 0, 0, 0.3);
 }
 
+/* Description display (non-editing state) */
+.detail-description-display {
+    width: 100%;
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.75);
+    font-family: -apple-system, system-ui, sans-serif;
+    line-height: 1.55;
+    min-height: 65px;
+    cursor: text;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.detail-description-placeholder {
+    color: rgba(0, 0, 0, 0.3);
+}
+
+/* Inline @mention highlight */
+.description-mention {
+    display: inline;
+    background: rgba(0, 122, 255, 0.1);
+    color: #007aff;
+    border-radius: 4px;
+    padding: 1px 4px;
+    font-weight: 500;
+}
+
 /* Action buttons */
 .detail-actions {
     display: flex;
     gap: 8px;
-    margin-top: 8px;
+    margin-top: auto;
+    padding-top: 16px;
 }
 
 .detail-action-btn {

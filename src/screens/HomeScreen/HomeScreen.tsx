@@ -1,15 +1,22 @@
-import { useState, useMemo } from 'react';
-import StatusBar from '../../components/StatusBar/StatusBar';
+import { useState, useMemo, useEffect } from 'react';
 import BottomNav from '../../components/BottomNav/BottomNav';
 import FeedCard from '../../components/FeedCard/FeedCard';
+import ReviewFlow from '../ReviewFlow/ReviewFlow';
 import { useLibrary } from '../../context/LibraryContext';
 import type { ScreenProps } from '../../types';
 import './HomeScreen.css';
 
 export default function HomeScreen({ navigate }: ScreenProps) {
-    const { items, isShuffled, shuffle, resetOrder, recentCount } = useLibrary();
+    const { items, isShuffled, shuffle, resetOrder, recentCount, unreviewedRecent, sessionAddedCount } = useLibrary();
     const [query, setQuery] = useState('');
     const [showRecentToast, setShowRecentToast] = useState(false);
+    const [showReviewFlow, setShowReviewFlow] = useState(false);
+
+    // Show toast only when items are added in this session
+    useEffect(() => {
+        if (sessionAddedCount > 0 && recentCount > 0) setShowRecentToast(true);
+        else if (recentCount === 0) setShowRecentToast(false);
+    }, [recentCount, sessionAddedCount]);
 
     const filtered = useMemo(() => {
         if (!query.trim()) return items;
@@ -19,7 +26,8 @@ export default function HomeScreen({ navigate }: ScreenProps) {
                 item.caption.toLowerCase().includes(q) ||
                 item.description.toLowerCase().includes(q) ||
                 item.siteTitle?.toLowerCase().includes(q) ||
-                item.tags.some(t => t.includes(q)),
+                item.tags.some(t => t.includes(q)) ||
+                item.metaTags?.some(t => t.includes(q)),
         );
     }, [items, query]);
 
@@ -29,7 +37,7 @@ export default function HomeScreen({ navigate }: ScreenProps) {
 
     return (
         <div className="home-screen">
-            <StatusBar />
+            <div className="status-bar-spacer" />
 
             {/* Search row */}
             <div className="home-search-row">
@@ -120,7 +128,7 @@ export default function HomeScreen({ navigate }: ScreenProps) {
             {recentCount > 0 && showRecentToast && !query && (
                 <button
                     className="home-recent-toast"
-                    onClick={() => setShowRecentToast(false)}
+                    onClick={() => setShowReviewFlow(true)}
                 >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round">
                         <circle cx="12" cy="12" r="10" />
@@ -129,6 +137,14 @@ export default function HomeScreen({ navigate }: ScreenProps) {
                     </svg>
                     <span>View recently added ({recentCount})</span>
                 </button>
+            )}
+
+            {/* Review flow overlay */}
+            {showReviewFlow && unreviewedRecent.length > 0 && (
+                <ReviewFlow
+                    items={unreviewedRecent}
+                    onClose={() => setShowReviewFlow(false)}
+                />
             )}
 
             <BottomNav

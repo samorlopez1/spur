@@ -1,6 +1,10 @@
 import { useState, useEffect } from 'react';
 import iphoneBezel from './assets/iphone_bezel.png';
+import StatusBar from './components/StatusBar/StatusBar';
+import CustomCursor from './components/CustomCursor/CustomCursor';
 import { LibraryProvider } from './context/LibraryContext';
+import { KeyboardProvider } from './context/KeyboardContext';
+import SimulatedKeyboard from './components/SimulatedKeyboard/SimulatedKeyboard';
 import HomeScreen from './screens/HomeScreen/HomeScreen';
 import AddUrlScreen from './screens/AddUrlScreen/AddUrlScreen';
 import PhotoPickerScreen from './screens/PhotoPickerScreen/PhotoPickerScreen';
@@ -48,6 +52,7 @@ export default function App() {
             background: '#e2e2e2',
             overflow: 'hidden',
         }}>
+            <CustomCursor />
             {/* Wrapper: owns the scale transform and provides the stacking context */}
             <div style={{
                 position: 'relative',
@@ -64,10 +69,18 @@ export default function App() {
                     borderRadius: 54,
                     overflow: 'hidden',
                     boxShadow: '0 50px 120px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,0,0,0.08)',
+                    display: 'flex',
+                    flexDirection: 'column',
                 }}>
-                    <LibraryProvider>
-                        <PhoneApp />
-                    </LibraryProvider>
+                    <KeyboardProvider>
+                        <StatusBar />
+                        <div style={{ flex: 1, position: 'relative', overflow: 'hidden', minHeight: 0 }}>
+                            <LibraryProvider>
+                                <PhoneApp />
+                            </LibraryProvider>
+                        </div>
+                        <SimulatedKeyboard />
+                    </KeyboardProvider>
                 </div>
 
                 {/* iPhone bezel — separate div, outside the clipping context, overlaid on top */}

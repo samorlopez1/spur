@@ -1,5 +1,4 @@
 import FeedCard from '../../components/FeedCard/FeedCard';
-import StatusBar from '../../components/StatusBar/StatusBar';
 import { useLibrary } from '../../context/LibraryContext';
 import type { ScreenProps } from '../../types';
 import './HomeAddSheet.css';
@@ -12,7 +11,7 @@ export default function HomeAddSheet({ navigate }: ScreenProps) {
 
     return (
         <div className="add-sheet-screen">
-            <StatusBar />
+            <div className="status-bar-spacer" />
 
             {/* Dimmed masonry feed */}
             <div className="add-sheet-feed" aria-hidden="true">
